@@ -1,0 +1,11 @@
+Evaluating RAG Systems
+
+Evaluating a retrieval-augmented generation system is harder than evaluating a plain classifier, because there is no single number that captures whether the system did a good job. A useful evaluation separates the two stages of the system and measures each one on its own terms.
+
+For the retrieval stage, the key question is whether the passages that were fetched are the ones actually needed to answer the question. Context precision measures what fraction of the retrieved passages are relevant. If a system retrieves five passages and only two of them bear on the question, its context precision is low, and the language model has to work around three passages of noise. Context recall measures the opposite direction, namely whether all of the passages needed to answer the question were retrieved at all. A system with high precision but low recall is returning clean but incomplete evidence.
+
+For the generation stage, two metrics matter most. Faithfulness measures whether the generated answer is actually supported by the retrieved passages, or whether the model added claims that the passages do not back up. An unfaithful answer is one that drifts away from its grounding and starts inventing, which defeats the purpose of retrieval. Answer relevance measures whether the answer actually addresses the question that was asked, rather than being true but off-topic.
+
+These four metrics can pull in different directions, which is exactly why measuring all of them is more informative than measuring any one alone. Raising the number of retrieved passages tends to raise recall, because more passages means a better chance of catching the needed evidence, but it often lowers precision, because the extra passages include more noise. A change that helps one metric can quietly hurt another, and only measuring several at once reveals the tradeoff.
+
+Building an evaluation set is the foundation of all of this. An evaluation set is a collection of questions paired with the correct answer and, ideally, a note about which passage contains the supporting evidence. The value of a hand-built evaluation set is that the person who wrote it understands every example and its blind spots, which makes the resulting scores meaningful rather than mysterious. A metric is only as trustworthy as the evaluation set it is computed against.

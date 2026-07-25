@@ -1,0 +1,11 @@
+Retrieval-Augmented Generation
+
+Retrieval-augmented generation, usually shortened to RAG, is a technique that gives a language model access to an external body of text at answer time. Instead of relying only on the parameters learned during training, the model is handed relevant passages that are fetched from a document store in response to the user's question. The model then writes its answer using those passages as grounding.
+
+A RAG system has two main stages. The first stage is retrieval. The user's question is converted into a query, that query is compared against a store of documents, and the most relevant passages are returned. The second stage is generation. The retrieved passages are placed into the prompt alongside the question, and the language model produces an answer that is conditioned on them.
+
+The retrieval stage almost always depends on chunking. Long documents are split into smaller pieces called chunks before they are stored, because a language model has a limited context window and because smaller pieces make similarity matching more precise. A chunk that is too large dilutes the signal with unrelated text, while a chunk that is too small can lose the surrounding context needed to make sense of it. Choosing a chunk size is therefore a tradeoff rather than a setting with one correct value.
+
+The central promise of RAG is that it reduces hallucination. When a model is forced to answer from supplied passages, it is less likely to invent facts, because the grounding text constrains what it can reasonably say. RAG also lets a system stay current without retraining, since updating the knowledge the model can draw on is just a matter of adding documents to the store.
+
+RAG is not free of failure modes. If retrieval returns the wrong passages, the model will ground its answer in irrelevant text and produce a confident but wrong result. This is why evaluating a RAG system means evaluating retrieval quality separately from generation quality. A system can retrieve perfectly and then write a poor answer, or retrieve badly and still produce something plausible sounding, and only separate measurement can tell these cases apart.

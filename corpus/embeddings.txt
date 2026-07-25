@@ -1,0 +1,11 @@
+Embeddings and Vector Search
+
+An embedding is a list of numbers that represents a piece of text as a point in a high-dimensional space. The defining property of a good embedding is that texts with similar meaning sit close together in that space, while texts with unrelated meaning sit far apart. This turns the fuzzy idea of semantic similarity into a concrete distance that a computer can measure.
+
+Embeddings are produced by an embedding model, which is a neural network trained so that its output vectors capture meaning rather than surface wording. Two sentences that use completely different words but express the same idea should still land near each other. This is what separates embedding-based search from keyword search, which can only match on shared words.
+
+To find relevant text, an embedding-based system compares the query vector against the stored document vectors and returns the closest ones. The most common measure of closeness is cosine similarity, which looks at the angle between two vectors rather than their raw distance. A cosine similarity of one means the vectors point in the same direction, and a value near zero means they are unrelated.
+
+Storing and searching large numbers of vectors is the job of a vector database. Systems such as Pinecone, Chroma, and FAISS index the vectors so that the nearest neighbors of a query can be found quickly, without comparing against every single stored vector one by one. This approximate nearest neighbor search is what makes vector search practical at scale.
+
+A simpler alternative to dense embeddings is TF-IDF, which stands for term frequency inverse document frequency. TF-IDF represents a document by how often each word appears in it, weighted down by how common that word is across the whole collection. It is a sparse, keyword-based method rather than a semantic one, but it is fast, needs no trained model, and often serves as a strong baseline that more complex embedding methods must beat to justify their cost.

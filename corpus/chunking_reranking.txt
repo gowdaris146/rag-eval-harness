@@ -1,0 +1,11 @@
+Chunking and Reranking
+
+Chunking is the process of splitting documents into smaller pieces before they are stored for retrieval. It sounds mechanical, but the choices made during chunking have a large effect on retrieval quality, and they are among the easiest things to get wrong in a RAG system.
+
+The simplest chunking strategy is fixed-size chunking, where the text is cut into pieces of a set length, measured in characters or tokens. This is easy to implement but it can slice through the middle of a sentence or an idea, leaving a chunk that ends mid-thought. A common refinement is to add overlap, where consecutive chunks share some text at their boundary. Overlap reduces the chance that an important sentence is split across two chunks in a way that leaves neither chunk able to answer a question on its own.
+
+A more careful approach is to chunk on natural boundaries such as paragraphs or sections. Boundary-aware chunking keeps related sentences together, so each chunk is more likely to be self-contained. The cost is that chunks vary in size, which can make them harder to manage. As with chunk size, there is no single best strategy, only tradeoffs that depend on the documents and the questions being asked.
+
+Reranking is a second pass applied after the initial retrieval. The first retrieval pass is usually built for speed, so it casts a wide net and returns more candidates than are strictly needed, sometimes ten or twenty passages. A reranker then scores each candidate against the query more carefully and keeps only the best few. Rerankers are typically cross-encoders, meaning they look at the query and a candidate passage together in a single pass, which is slower but far more accurate than comparing separate vectors.
+
+The reason reranking helps is that the cheap first pass and the expensive second pass make different kinds of mistakes. The first pass can be fooled by surface similarity, pulling in passages that share words with the query but miss its intent. The reranker, because it reads the query and passage jointly, can catch that mismatch and push the genuinely relevant passage to the top. The tradeoff is added latency and cost, so reranking is used when retrieval quality matters more than raw speed.

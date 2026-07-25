@@ -1,0 +1,8 @@
+scikit-learn>=1.3
+numpy>=1.24
+
+# Optional: dense embedding backend (uncomment to use backend="dense")
+# sentence-transformers>=2.2
+
+# Optional: API-based answer generation (set OPENAI_API_KEY to enable)
+# openai>=1.0

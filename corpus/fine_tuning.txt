@@ -1,0 +1,11 @@
+Fine-Tuning and LoRA
+
+Fine-tuning is the process of taking a language model that has already been trained on a large general corpus and training it further on a smaller, focused dataset. The goal is to adapt the model to a specific task, style, or domain that the base model does not handle well on its own. Full fine-tuning updates every parameter in the model, which is powerful but expensive, since it requires enough memory to hold and update the entire model.
+
+LoRA, which stands for low-rank adaptation, is a technique that makes fine-tuning far cheaper. Instead of updating all of a model's weights, LoRA freezes the original weights and inserts small trainable matrices alongside them. Only these small matrices are trained, which means the number of parameters that need to be updated drops by orders of magnitude. The frozen base model is left untouched, and the learned adaptation lives in the compact added matrices.
+
+The reason LoRA works is that the change needed to adapt a model to a new task is often low-rank, meaning it can be captured by a small number of directions rather than by rewriting every weight. By constraining the update to a low-rank form, LoRA captures most of the benefit of fine-tuning while training a tiny fraction of the parameters. This is why LoRA fine-tuning can be run on a single consumer GPU, where full fine-tuning of the same model would not fit.
+
+Evaluating a fine-tuned model honestly means comparing it against the base model on data that neither model was trained on. This held-out comparison is the only way to know whether fine-tuning actually helped or merely memorized the training set. A common mistake is to report strong results on data that overlaps with the training data, which produces impressive numbers that fall apart in real use.
+
+Modest, honest gains from fine-tuning are more valuable than dramatic ones that cannot be reproduced. If a fine-tuned model shows a large jump on a held-out set, the first thing to suspect is leakage between training and evaluation data rather than a genuine improvement. Being able to explain what changed, what did not, and why is a stronger signal of understanding than any single headline metric.

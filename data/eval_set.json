@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "question": "What are the two main stages of a RAG system?",
+    "ground_truth": "Retrieval, where relevant passages are fetched for the query, and generation, where the model writes an answer conditioned on those passages.",
+    "source_doc": "rag_systems.txt"
+  },
+  {
+    "id": 2,
+    "question": "Why does RAG reduce hallucination?",
+    "ground_truth": "Because the model is forced to answer from supplied passages, which constrains what it can reasonably say and makes it less likely to invent facts.",
+    "source_doc": "rag_systems.txt"
+  },
+  {
+    "id": 3,
+    "question": "Why are documents split into chunks before storage?",
+    "ground_truth": "Because a language model has a limited context window and smaller pieces make similarity matching more precise.",
+    "source_doc": "rag_systems.txt"
+  },
+  {
+    "id": 4,
+    "question": "What is the downside of a chunk that is too large?",
+    "ground_truth": "It dilutes the signal with unrelated text.",
+    "source_doc": "rag_systems.txt"
+  },
+  {
+    "id": 5,
+    "question": "How can a RAG system stay current without retraining?",
+    "ground_truth": "By adding documents to the store, since updating the knowledge the model can draw on only requires changing the document store.",
+    "source_doc": "rag_systems.txt"
+  },
+  {
+    "id": 6,
+    "question": "Why should retrieval quality and generation quality be evaluated separately?",
+    "ground_truth": "Because a system can retrieve perfectly and write a poor answer, or retrieve badly and still sound plausible, and only separate measurement can distinguish these cases.",
+    "source_doc": "rag_systems.txt"
+  },
+  {
+    "id": 7,
+    "question": "What is an embedding?",
+    "ground_truth": "A list of numbers that represents a piece of text as a point in a high-dimensional space, where similar meanings sit close together.",
+    "source_doc": "embeddings.txt"
+  },
+  {
+    "id": 8,
+    "question": "How does embedding-based search differ from keyword search?",
+    "ground_truth": "Embedding search matches on meaning, so texts with different words but the same idea land near each other, while keyword search can only match on shared words.",
+    "source_doc": "embeddings.txt"
+  },
+  {
+    "id": 9,
+    "question": "What does cosine similarity measure?",
+    "ground_truth": "The angle between two vectors, where a value of one means they point the same direction and a value near zero means they are unrelated.",
+    "source_doc": "embeddings.txt"
+  },
+  {
+    "id": 10,
+    "question": "What is the job of a vector database?",
+    "ground_truth": "To store and index vectors so the nearest neighbors of a query can be found quickly without comparing against every stored vector.",
+    "source_doc": "embeddings.txt"
+  },
+  {
+    "id": 11,
+    "question": "What does TF-IDF stand for and what kind of method is it?",
+    "ground_truth": "Term frequency inverse document frequency, a sparse keyword-based method rather than a semantic one.",
+    "source_doc": "embeddings.txt"
+  },
+  {
+    "id": 12,
+    "question": "Why is TF-IDF often used as a baseline?",
+    "ground_truth": "Because it is fast, needs no trained model, and is a strong baseline that more complex embedding methods must beat to justify their cost.",
+    "source_doc": "embeddings.txt"
+  },
+  {
+    "id": 13,
+    "question": "What does context precision measure?",
+    "ground_truth": "The fraction of retrieved passages that are relevant to the question.",
+    "source_doc": "evaluation.txt"
+  },
+  {
+    "id": 14,
+    "question": "What does context recall measure?",
+    "ground_truth": "Whether all of the passages needed to answer the question were actually retrieved.",
+    "source_doc": "evaluation.txt"
+  },
+  {
+    "id": 15,
+    "question": "What does faithfulness measure in a RAG evaluation?",
+    "ground_truth": "Whether the generated answer is actually supported by the retrieved passages rather than adding unsupported claims.",
+    "source_doc": "evaluation.txt"
+  },
+  {
+    "id": 16,
+    "question": "What does answer relevance measure?",
+    "ground_truth": "Whether the answer actually addresses the question asked, rather than being true but off-topic.",
+    "source_doc": "evaluation.txt"
+  },
+  {
+    "id": 17,
+    "question": "What happens to precision and recall when you retrieve more passages?",
+    "ground_truth": "Recall tends to rise because more passages catch more needed evidence, but precision often falls because the extra passages add noise.",
+    "source_doc": "evaluation.txt"
+  },
+  {
+    "id": 18,
+    "question": "What describes a system with high precision but low recall?",
+    "ground_truth": "It returns clean but incomplete evidence.",
+    "source_doc": "evaluation.txt"
+  },
+  {
+    "id": 19,
+    "question": "Why is a hand-built evaluation set valuable?",
+    "ground_truth": "Because the person who wrote it understands every example and its blind spots, which makes the resulting scores meaningful rather than mysterious.",
+    "source_doc": "evaluation.txt"
+  },
+  {
+    "id": 20,
+    "question": "What is fixed-size chunking and what is its main drawback?",
+    "ground_truth": "Cutting text into pieces of a set length, with the drawback that it can slice through the middle of a sentence or idea.",
+    "source_doc": "chunking_reranking.txt"
+  },
+  {
+    "id": 21,
+    "question": "What is chunk overlap and why is it used?",
+    "ground_truth": "Consecutive chunks sharing some text at their boundary, used to reduce the chance an important sentence is split across two chunks.",
+    "source_doc": "chunking_reranking.txt"
+  },
+  {
+    "id": 22,
+    "question": "What is the benefit of boundary-aware chunking?",
+    "ground_truth": "It keeps related sentences together so each chunk is more likely to be self-contained.",
+    "source_doc": "chunking_reranking.txt"
+  },
+  {
+    "id": 23,
+    "question": "What is reranking in a retrieval pipeline?",
+    "ground_truth": "A second pass after initial retrieval that scores each candidate against the query more carefully and keeps only the best few.",
+    "source_doc": "chunking_reranking.txt"
+  },
+  {
+    "id": 24,
+    "question": "What type of model is typically used as a reranker?",
+    "ground_truth": "A cross-encoder, which looks at the query and a candidate passage together in a single pass.",
+    "source_doc": "chunking_reranking.txt"
+  },
+  {
+    "id": 25,
+    "question": "Why does reranking help improve retrieval?",
+    "ground_truth": "Because the cheap first pass and the expensive second pass make different mistakes, and the reranker reads query and passage jointly to catch surface-similarity errors.",
+    "source_doc": "chunking_reranking.txt"
+  },
+  {
+    "id": 26,
+    "question": "What is fine-tuning?",
+    "ground_truth": "Taking an already-trained language model and training it further on a smaller focused dataset to adapt it to a specific task, style, or domain.",
+    "source_doc": "fine_tuning.txt"
+  },
+  {
+    "id": 27,
+    "question": "What does LoRA stand for and how does it work?",
+    "ground_truth": "Low-rank adaptation, which freezes the original weights and inserts small trainable matrices alongside them so only those are trained.",
+    "source_doc": "fine_tuning.txt"
+  },
+  {
+    "id": 28,
+    "question": "Why does LoRA work despite training so few parameters?",
+    "ground_truth": "Because the change needed to adapt a model to a new task is often low-rank, so it can be captured by a small number of directions.",
+    "source_doc": "fine_tuning.txt"
+  },
+  {
+    "id": 29,
+    "question": "How should a fine-tuned model be evaluated honestly?",
+    "ground_truth": "By comparing it against the base model on held-out data that neither model was trained on.",
+    "source_doc": "fine_tuning.txt"
+  },
+  {
+    "id": 30,
+    "question": "What should you suspect if a fine-tuned model shows a large jump on a held-out set?",
+    "ground_truth": "Leakage between training and evaluation data rather than a genuine improvement.",
+    "source_doc": "fine_tuning.txt"
+  }
+]
